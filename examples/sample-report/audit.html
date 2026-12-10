@@ -1,0 +1,18 @@
+﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Windows Network Exposure Audit</title>
+<style>body{font:15px/1.5 Segoe UI,Arial,sans-serif;background:#f1f5f9;color:#142437;margin:0}main{max-width:1100px;margin:32px auto;padding:30px;background:white;border-radius:12px}h1{color:#123b61}h2{margin-top:30px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid #d7e0e8;overflow-wrap:anywhere}th{background:#e8f0f7}.notice{background:#e8f0f7;padding:14px;border-left:4px solid #246796}.meta{color:#526477}@media print{main{margin:0;padding:0}body{background:white}}</style></head><body><main>
+<h1>Windows Network Exposure &amp; Firewall Auditor</h1>
+<p class="meta">Source: SyntheticExample - not a real machine audit | Captured: 2026-12-10T00:00:00Z</p>
+<p class="notice">Read-only configuration assessment. A listener does not prove remote or internet reachability. A port outside the approved list is a review item, not proof of compromise. Missing collection data means unknown, not secure.</p>
+<p>Collection: listeners Available; adapters Available; firewall Available.</p>
+<h2>Findings (3)</h2><table><tr><th>Level</th><th>Category</th><th>Evidence</th></tr><tr><td>Info</td><td>UnapprovedListener</td><td>127.0.0.1:8080 (ExampleLocalService); Loopback only. Not on the approved TCP port list. Reachability is not established.</td></tr>
+<tr><td>Review</td><td>UnapprovedListener</td><td>0.0.0.0:9090 (ExampleNetworkService); All interfaces in this address family. Not on the approved TCP port list. Reachability is not established.</td></tr>
+<tr><td>Review</td><td>Firewall</td><td>Public firewall profile is disabled. Check whether that profile applies to an active connection.</td></tr></table>
+<h2>Baseline changes</h2><p>No baseline supplied.</p>
+<h2>Listening TCP endpoints (2)</h2><table><tr><th>Address</th><th>Port</th><th>PID</th><th>Process</th></tr><tr><td>127.0.0.1</td><td>8080</td><td>123</td><td>ExampleLocalService</td></tr>
+<tr><td>0.0.0.0</td><td>9090</td><td>124</td><td>ExampleNetworkService</td></tr></table>
+<h2>Active adapters</h2><table><tr><th>Adapter</th><th>Addresses</th><th>Gateways</th><th>DNS servers</th></tr><tr><td>Example Ethernet</td><td>192.0.2.10</td><td>192.0.2.1</td><td>192.0.2.53</td></tr></table>
+<h2>Effective firewall profile settings</h2><table><tr><th>Profile</th><th>Enabled</th><th>Inbound default</th><th>Outbound default</th></tr><tr><td>Domain</td><td>True</td><td>Block</td><td>Allow</td></tr>
+<tr><td>Private</td><td>True</td><td>Block</td><td>Allow</td></tr>
+<tr><td>Public</td><td>False</td><td>Block</td><td>Allow</td></tr></table>
+<p>NotConfigured defaults are unresolved here. Profiles are listed whether active or inactive. This tool does not evaluate individual firewall rules, UDP, NAT, router ACLs, or remote reachability.</p>
+</main></body></html>

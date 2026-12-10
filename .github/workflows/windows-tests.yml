@@ -1,0 +1,15 @@
+name: Windows validation
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit and report tests (Windows PowerShell 5.1)
+        shell: powershell
+        run: ./tests/Test-Auditor.ps1
+      - name: Live listener lifecycle demo
+        shell: powershell
+        run: ./Invoke-Demo.ps1

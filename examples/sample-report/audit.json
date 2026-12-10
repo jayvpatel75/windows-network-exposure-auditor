@@ -1,0 +1,82 @@
+﻿{
+    "Snapshot":  {
+                     "SchemaVersion":  1,
+                     "CapturedAtUtc":  "2026-12-10T00:00:00Z",
+                     "Source":  "SyntheticExample - not a real machine audit",
+                     "Collection":  {
+                                        "Listeners":  "Available",
+                                        "Adapters":  "Available",
+                                        "Firewall":  "Available"
+                                    },
+                     "Adapters":  [
+                                      {
+                                          "Name":  "Example Ethernet",
+                                          "Type":  "Ethernet",
+                                          "Addresses":  [
+                                                            "192.0.2.10"
+                                                        ],
+                                          "Gateways":  [
+                                                           "192.0.2.1"
+                                                       ],
+                                          "DnsServers":  [
+                                                             "192.0.2.53"
+                                                         ]
+                                      }
+                                  ],
+                     "Listeners":  [
+                                       {
+                                           "Address":  "127.0.0.1",
+                                           "Port":  8080,
+                                           "ProcessId":  123,
+                                           "ProcessName":  "ExampleLocalService"
+                                       },
+                                       {
+                                           "Address":  "0.0.0.0",
+                                           "Port":  9090,
+                                           "ProcessId":  124,
+                                           "ProcessName":  "ExampleNetworkService"
+                                       }
+                                   ],
+                     "FirewallProfiles":  [
+                                              {
+                                                  "Name":  "Domain",
+                                                  "Enabled":  "True",
+                                                  "DefaultInboundAction":  "Block",
+                                                  "DefaultOutboundAction":  "Allow"
+                                              },
+                                              {
+                                                  "Name":  "Private",
+                                                  "Enabled":  "True",
+                                                  "DefaultInboundAction":  "Block",
+                                                  "DefaultOutboundAction":  "Allow"
+                                              },
+                                              {
+                                                  "Name":  "Public",
+                                                  "Enabled":  "False",
+                                                  "DefaultInboundAction":  "Block",
+                                                  "DefaultOutboundAction":  "Allow"
+                                              }
+                                          ],
+                     "CollectionIssues":  [
+
+                                          ]
+                 },
+    "Findings":  [
+                     {
+                         "Level":  "Info",
+                         "Category":  "UnapprovedListener",
+                         "Detail":  "127.0.0.1:8080 (ExampleLocalService); Loopback only. Not on the approved TCP port list. Reachability is not established."
+                     },
+                     {
+                         "Level":  "Review",
+                         "Category":  "UnapprovedListener",
+                         "Detail":  "0.0.0.0:9090 (ExampleNetworkService); All interfaces in this address family. Not on the approved TCP port list. Reachability is not established."
+                     },
+                     {
+                         "Level":  "Review",
+                         "Category":  "Firewall",
+                         "Detail":  "Public firewall profile is disabled. Check whether that profile applies to an active connection."
+                     }
+                 ],
+    "Comparison":  null
+}

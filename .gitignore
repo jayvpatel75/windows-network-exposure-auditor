@@ -1,0 +1,5 @@
+reports/
+baselines/
+test-results/
+*.zip
+*.log

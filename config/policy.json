@@ -1,0 +1,4 @@
+{
+  "ApprovedTcpPorts": [],
+  "Description": "Populate with ports explicitly approved for your machine. An empty list requests review of every listener; it does not mean every listener is malicious."
+}

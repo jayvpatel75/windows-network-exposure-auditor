@@ -74,7 +74,7 @@ Baseline identity is **address + TCP port**. Process IDs are evidence, not keys,
 
 `tests/Test-Auditor.ps1` exercises IPv4/IPv6 scope, approved-port filtering, additions/removals, PID churn, unavailable inventory, disabled profiles, JSON round-trip, empty reports, and HTML escaping. `Invoke-Demo.ps1` checks live listener addition and cleanup. A Windows GitHub Actions workflow runs both; see Actions for the actual remote run status.
 
-`examples/` contains **synthetic** documentation data and a generated sample HTML report. `docs/VALIDATION.md` records actual local verification. Real reports, baselines, and test output are gitignored because IP addresses, process names, and network configuration may be private. Review before sharing.
+`examples/` contains **synthetic** documentation data and a generated sample HTML report. Real reports, baselines, and test output are gitignored because IP addresses, process names, and network configuration may be private. Review before sharing.
 
 ## Limits
 
@@ -86,10 +86,8 @@ Baseline identity is **address + TCP port**. Process IDs are evidence, not keys,
 - An approved port may still be unsafe; an unapproved port may be legitimate.
 - Assistant-assisted implementation; study the source and reproduce the demo before presenting technical ownership in an interview.
 
-## Documentation
+## References
 
-- [Interview walkthrough](docs/INTERVIEW.md)
-- [Validation record](docs/VALIDATION.md)
 - [Microsoft: Get-NetTCPConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection)
 - [Microsoft: Get-NetFirewallProfile](https://learn.microsoft.com/en-us/powershell/module/netsecurity/get-netfirewallprofile)
 
